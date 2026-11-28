@@ -117,7 +117,7 @@ class Versiones(unittest.TestCase):
         self.d = projects.project_dir(self.slug)
 
     def escribir(self, texto: str) -> None:
-        (projects.current(self.slug) / "prompt.md").write_text(texto, encoding="utf-8")
+        (projects.current(self.slug) / "prompt.md").write_text(texto, encoding="utf-8", newline="\n")
 
     def test_sin_prompt_no_crea_version(self):
         self.assertIsNone(projects.new_version(self.slug))
